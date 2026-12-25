@@ -61,7 +61,56 @@ $('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.1);updateZoom()};$('zoomOut').o
 $('originalBtn').onclick=()=>{const p=activePage();if(p){$('preview').src=p.url;setStatus('Showing original image')}};
 $('detectBtn').onclick=async()=>{const p=activePage();if(!p)return;setBusy(true);setStatus('Loading OCR engine…');try{const lang=$('sourceLang').value;const result=await Tesseract.recognize(p.file,lang,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round(m.progress*100);$('progressFill').style.width=pct+'%';setStatus('Detecting text · '+pct+'%')}}});ocrText=result.data.text.trim();translatedText='';$('translateBtn').disabled=!ocrText;setStatus(ocrText?'Text detected. Ready to translate.':'No text found. Try a clearer image.');if(ocrText)showTextReview(ocrText)}catch(e){setStatus('OCR failed. Check your connection and try again.')}finally{setBusy(false);$('translateBtn').disabled=!ocrText}};
 function showTextReview(text){let old=$('reviewBox');if(old)old.remove();const box=document.createElement('section');box.id='reviewBox';box.style.cssText='position:absolute;left:18px;right:18px;bottom:14px;max-height:38%;overflow:auto;background:#191821f2;border:1px solid #51466a;padding:12px;border-radius:10px;z-index:3';const heading=document.createElement('div');heading.textContent='Detected text — editable';heading.style.cssText='font-size:11px;color:#c6a6ff;margin-bottom:7px';const area=document.createElement('textarea');area.style.cssText='width:100%;min-height:85px;background:#111117;color:#f2f0f7;border:1px solid #333340;border-radius:7px;padding:8px';area.value=text;area.oninput=()=>{ocrText=area.value;$('translateBtn').disabled=!ocrText.trim()};box.append(heading,area);$('canvas').append(box)}
-$('translateBtn').onclick=async()=>{if(!ocrText.trim())return;const target=$('targetLang').value;const sourceMap={eng:'en',jpn:'ja',fra:'fr',deu:'de',spa:'es',ita:'it'};const source=sourceMap[$('sourceLang').value]||'en';const glossary=$('glossary').value;const instructions=$('prompt').value;const input=[instructions?'Instructions: '+instructions:'',glossary?'Glossary:\n'+glossary:'','Translate the following comic dialogue naturally into '+target+'. Preserve character names and line breaks where possible.',ocrText].filter(Boolean).join('\n\n');$('translateBtn').disabled=true;setStatus('Translating text…');try{const url='https://api.mymemory.translated.net/get?'+new URLSearchParams({q:input,langpair:source+'|'+target});const res=await fetch(url);if(!res.ok)throw Error('Translation service unavailable');const data=await res.json();if(data.quotaFinished)throw Error('Free translation quota reached. Try again later.');translatedText=data.responseData?.translatedText||'';if(!translatedText)throw Error('No translation returned');showTextReview(translatedText);const box=$('reviewBox');box.querySelector('div').textContent='Translated text — edit before typesetting';box.querySelector('textarea').value=translatedText;box.querySelector('textarea').oninput=e=>translatedText=e.target.value;setStatus('Translation ready. Review and edit the text.')}catch(e){setStatus(e.message||'Translation failed')}finally{$('translateBtn').disabled=!ocrText.trim()}};
+function splitForTranslation(text,limit=430){
+ const parts=[];let current='';
+ const units=text.match(/[^.!?。！？\n]+[.!?。！？\n]*/g)||[text];
+ for(const unit of units){
+  if(unit.length>limit){
+   if(current){parts.push(current);current=''}
+   for(let i=0;i<unit.length;i+=limit)parts.push(unit.slice(i,i+limit));
+  }else if((current+unit).length>limit){if(current)parts.push(current);current=unit}
+  else current+=unit;
+ }
+ if(current)parts.push(current);
+ return parts.filter(x=>x.trim());
+}
+$('translateBtn').onclick=async()=>{
+ if(!ocrText.trim())return;
+ const target=$('targetLang').value;
+ const sourceMap={eng:'en',jpn:'ja',fra:'fr',deu:'de',spa:'es',ita:'it'};
+ const source=sourceMap[$('sourceLang').value]||'en';
+ const chunks=splitForTranslation(ocrText.trim());
+ const translated=[];
+ $('translateBtn').disabled=true;
+ $('detectBtn').disabled=true;
+ setStatus('Translating '+chunks.length+' text section(s)…');
+ try{
+  for(let i=0;i<chunks.length;i++){
+   setStatus('Translating section '+(i+1)+' / '+chunks.length+'…');
+   const params=new URLSearchParams({q:chunks[i],langpair:source+'|'+target});
+   const res=await fetch('https://api.mymemory.translated.net/get?'+params.toString());
+   if(!res.ok)throw Error('Translation service returned HTTP '+res.status+'.');
+   const data=await res.json();
+   if(data.quotaFinished)throw Error('MyMemory free translation quota has been reached. Please try again later.');
+   if(data.responseStatus && data.responseStatus!==200)throw Error(data.responseDetails||'The translation service could not translate this section.');
+   const value=data.responseData?.translatedText;
+   if(!value)throw Error('No translation was returned for section '+(i+1)+'.');
+   translated.push(value);
+  }
+  translatedText=translated.join('');
+  showTextReview(translatedText);
+  const box=$('reviewBox');
+  box.querySelector('div').textContent='Translated text — edit before typesetting';
+  box.querySelector('textarea').value=translatedText;
+  box.querySelector('textarea').oninput=e=>translatedText=e.target.value;
+  setStatus('Translation complete. Review and edit the result.');
+ }catch(e){
+  setStatus(e.message||'Translation failed. Please try again.');
+ }finally{
+  $('translateBtn').disabled=!ocrText.trim();
+  $('detectBtn').disabled=!activePage();
+ }
+};
 $('cleanBtn').onclick=()=>setStatus('Automatic text removal is planned for the next build. Your original image is unchanged.');
 $('downloadBtn').onclick=()=>{const p=activePage();if(!p)return;const a=document.createElement('a');a.href=p.url;a.download='inkverse-'+p.file.name;a.click();setStatus('Original image exported. Translation typesetting is coming next.')};
 </script>
