@@ -40,6 +40,7 @@
 <footer class="bottom"><span class="pill" id="pageIndicator">No pages</span><button id="detectBtn" disabled>Detect text</button><button id="translateBtn" disabled>Translate</button><button id="cleanBtn" disabled title="Text removal will be enabled in a later build">Clean text</button><span class="spacer"></span><button id="downloadBtn" disabled class="primary">Export image</button></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script async src="https://docs.opencv.org/4.x/opencv.js"></script>
 <script>
 const $=id=>document.getElementById(id);let pages=[],active=-1,zoom=1,ocrText='',translatedText='',ocrLines=[],renderedPageUrl=null;
 const fileInput=$('fileInput');
@@ -52,10 +53,24 @@ function renderPages(){
  pages.forEach((p,i)=>{const el=document.createElement('div');el.className='pageitem'+(i===active?' active':'');const im=document.createElement('img');im.className='thumb';im.src=p.url;const box=document.createElement('div');box.style.minWidth='0';const n=document.createElement('div');n.className='pagename';n.textContent=p.file.name;const s=document.createElement('div');s.className='pagesub';s.textContent='Page '+(i+1);box.append(n,s);el.append(im,box);el.onclick=()=>selectPage(i);$('pageList').append(el)});
  $('pageIndicator').textContent=pages.length?(active+1)+' / '+pages.length+' pages':'No pages';
 }
+let cvReadyResolve;
+const cvReady=new Promise(resolve=>{cvReadyResolve=resolve});
+window.addEventListener('load',()=>{if(window.cv){if(cv.Mat)cvReadyResolve();else cv.onRuntimeInitialized=()=>cvReadyResolve();}});
+function waitForOpenCV(){return Promise.race([cvReady,new Promise((_,reject)=>setTimeout(()=>reject(Error('Image cleanup engine did not load. Check your connection and try again.')),25000))]);}
+async function cleanTextFromImage(page,items){
+ await waitForOpenCV();
+ const img=new Image();img.src=page.url;await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+ const srcCanvas=document.createElement('canvas');srcCanvas.width=page.width;srcCanvas.height=page.height;
+ srcCanvas.getContext('2d').drawImage(img,0,0);
+ const src=cv.imread(srcCanvas),mask=cv.Mat.zeros(src.rows,src.cols,cv.CV_8UC1),dst=new cv.Mat();
+ items.forEach(item=>{const b=item.bbox;if(!b)return;const pad=Math.max(3,Math.min(9,(b.y1-b.y0)*.12));const x=Math.max(0,Math.floor(b.x0-pad)),y=Math.max(0,Math.floor(b.y0-pad)),w=Math.min(src.cols-x,Math.ceil(b.x1-b.x0+pad*2)),h=Math.min(src.rows-y,Math.ceil(b.y1-b.y0+pad*2));if(w>0&&h>0)cv.rectangle(mask,new cv.Point(x,y),new cv.Point(x+w,y+h),new cv.Scalar(255),-1);});
+ try{cv.inpaint(src,mask,dst,4,cv.INPAINT_TELEA);const out=document.createElement('canvas');out.width=page.width;out.height=page.height;cv.imshow(out,dst);page.cleanedCanvas=out;}
+ finally{src.delete();mask.delete();dst.delete();}
+}
 function drawPage(){
  const p=activePage();if(!p)return;
  const canvas=$('preview'),ctx=canvas.getContext('2d'),img=new Image();
- img.onload=()=>{canvas.width=p.width;canvas.height=p.height;ctx.drawImage(img,0,0,p.width,p.height);
+ img.onload=()=>{canvas.width=p.width;canvas.height=p.height;ctx.drawImage(p.cleanedCanvas||img,0,0,p.width,p.height);
   if(p.translations?.length){p.translations.forEach(item=>{const b=item.bbox;if(!b)return;const pad=Math.max(5,(b.y1-b.y0)*.22);const x=Math.max(0,b.x0-pad),y=Math.max(0,b.y0-pad),w=Math.min(p.width-x,(b.x1-b.x0)+pad*2),h=Math.min(p.height-y,(b.y1-b.y0)+pad*2);
    ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(9,h/3));ctx.fill();
    const fs=Math.max(12,Math.min(Number($('fontSize').value)||16,h*.82));ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+fs+'px '+$('fontFamily').value;
@@ -71,7 +86,7 @@ $('uploadBtn').onclick=$('emptyUpload').onclick=()=>fileInput.click();fileInput.
 $('removePage').onclick=()=>{if(active<0)return;URL.revokeObjectURL(pages[active].url);pages.splice(active,1);active=pages.length?Math.min(active,pages.length-1):-1;selectPage(active)};
 $('newProject').onclick=()=>{pages.forEach(p=>URL.revokeObjectURL(p.url));pages=[];active=-1;fileInput.value='';selectPage(-1)};
 $('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.1);updateZoom()};$('zoomOut').onclick=()=>{zoom=Math.max(.3,zoom-.1);updateZoom()};$('fitBtn').onclick=()=>{zoom=1;updateZoom()};function updateZoom(){$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('preview').style.transform='scale('+zoom+')'}
-$('originalBtn').onclick=()=>{const p=activePage();if(p){p.translations=[];drawPage();setStatus('Showing original image')}};
+$('originalBtn').onclick=()=>{const p=activePage();if(p){p.translations=[];p.cleanedCanvas=null;drawPage();setStatus('Showing original image')}};
 $('detectBtn').onclick=async()=>{const p=activePage();if(!p)return;setBusy(true);setStatus('Loading OCR engine…');try{const lang=$('sourceLang').value;const result=await Tesseract.recognize(p.file,lang,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round(m.progress*100);$('progressFill').style.width=pct+'%';setStatus('Detecting text · '+pct+'%')}}});ocrLines=(result.data.lines||[]).filter(l=>l.text?.trim()&&l.bbox&&l.bbox.x1>l.bbox.x0&&l.bbox.y1>l.bbox.y0);ocrText=ocrLines.map(l=>l.text.trim()).join('\\n');p.translations=[];drawPage();$('translateBtn').disabled=!ocrLines.length;setStatus(ocrLines.length?'Detected '+ocrLines.length+' text lines. Press Translate to replace text on the page.':'No text found. Try a clearer image.')}catch(e){setStatus('OCR failed. Check your connection and try again.')}finally{setBusy(false);$('translateBtn').disabled=!ocrLines.length}};
 function showTextReview(text){let old=$('reviewBox');if(old)old.remove();const box=document.createElement('section');box.id='reviewBox';box.style.cssText='position:absolute;left:18px;right:18px;bottom:14px;max-height:38%;overflow:auto;background:#191821f2;border:1px solid #51466a;padding:12px;border-radius:10px;z-index:3';const heading=document.createElement('div');heading.textContent='Detected text — editable';heading.style.cssText='font-size:11px;color:#c6a6ff;margin-bottom:7px';const area=document.createElement('textarea');area.style.cssText='width:100%;min-height:85px;background:#111117;color:#f2f0f7;border:1px solid #333340;border-radius:7px;padding:8px';area.value=text;area.oninput=()=>{ocrText=area.value;$('translateBtn').disabled=!ocrText.trim()};box.append(heading,area);$('canvas').append(box)}
 $('translateBtn').onclick=async()=>{
@@ -93,11 +108,11 @@ $('translateBtn').onclick=async()=>{
    if(!translated||/QUERY LENGTH LIMIT EXCEEDED|MAX ALLOWED QUERY/i.test(translated))throw Error('Translation service rejected line '+(i+1)+'.');
    results.push({bbox:line.bbox,text:translated});
   }
-  p.translations=results;drawPage();setStatus('Done! Translated text is now placed on the comic page.');
+  setStatus('Removing original lettering from the page…');await cleanTextFromImage(p,results);p.translations=results;drawPage();setStatus('Done! Original lettering cleaned and translations placed on the page.');
  }catch(e){setStatus(e.message||'Translation failed.')}
  finally{$('translateBtn').disabled=!ocrLines.length;$('detectBtn').disabled=!activePage()}
 };
-$('cleanBtn').onclick=()=>{const p=activePage();if(p){p.translations=[];drawPage();setStatus('Translation overlay removed. Original page restored.')}};
+$('cleanBtn').onclick=()=>{const p=activePage();if(p){p.translations=[];p.cleanedCanvas=null;drawPage();setStatus('Original page restored.')}};
 $('downloadBtn').onclick=()=>{const p=activePage();if(!p)return;const a=document.createElement('a');a.href=$('preview').toDataURL('image/png');a.download='inkverse-translated-'+p.file.name.replace(/\\.[^.]+$/,'')+'.png';a.click();setStatus('Translated page exported as PNG.')};
 </script>
 </body>
