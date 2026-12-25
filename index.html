@@ -61,9 +61,9 @@ $('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.1);updateZoom()};$('zoomOut').o
 $('originalBtn').onclick=()=>{const p=activePage();if(p){$('preview').src=p.url;setStatus('Showing original image')}};
 $('detectBtn').onclick=async()=>{const p=activePage();if(!p)return;setBusy(true);setStatus('Loading OCR engine…');try{const lang=$('sourceLang').value;const result=await Tesseract.recognize(p.file,lang,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round(m.progress*100);$('progressFill').style.width=pct+'%';setStatus('Detecting text · '+pct+'%')}}});ocrText=result.data.text.trim();translatedText='';$('translateBtn').disabled=!ocrText;setStatus(ocrText?'Text detected. Ready to translate.':'No text found. Try a clearer image.');if(ocrText)showTextReview(ocrText)}catch(e){setStatus('OCR failed. Check your connection and try again.')}finally{setBusy(false);$('translateBtn').disabled=!ocrText}};
 function showTextReview(text){let old=$('reviewBox');if(old)old.remove();const box=document.createElement('section');box.id='reviewBox';box.style.cssText='position:absolute;left:18px;right:18px;bottom:14px;max-height:38%;overflow:auto;background:#191821f2;border:1px solid #51466a;padding:12px;border-radius:10px;z-index:3';const heading=document.createElement('div');heading.textContent='Detected text — editable';heading.style.cssText='font-size:11px;color:#c6a6ff;margin-bottom:7px';const area=document.createElement('textarea');area.style.cssText='width:100%;min-height:85px;background:#111117;color:#f2f0f7;border:1px solid #333340;border-radius:7px;padding:8px';area.value=text;area.oninput=()=>{ocrText=area.value;$('translateBtn').disabled=!ocrText.trim()};box.append(heading,area);$('canvas').append(box)}
-function splitForTranslation(text,limit=430){
+function splitForTranslation(text,limit=300){
  const parts=[];let current='';
- const units=text.match(/[^.!?。！？\n]+[.!?。！？\n]*/g)||[text];
+ const units=text.match(/[^.!?。！？\\n]+[.!?。！？\\n]*/g)||[text];
  for(const unit of units){
   if(unit.length>limit){
    if(current){parts.push(current);current=''}
@@ -79,11 +79,11 @@ $('translateBtn').onclick=async()=>{
  const target=$('targetLang').value;
  const sourceMap={eng:'en',jpn:'ja',fra:'fr',deu:'de',spa:'es',ita:'it'};
  const source=sourceMap[$('sourceLang').value]||'en';
- const chunks=splitForTranslation(ocrText.trim());
+ const chunks=splitForTranslation(ocrText.trim(),300);
  const translated=[];
  $('translateBtn').disabled=true;
  $('detectBtn').disabled=true;
- setStatus('Translating '+chunks.length+' text section(s)…');
+ setStatus('Translating '+chunks.length+' short section(s)…');
  try{
   for(let i=0;i<chunks.length;i++){
    setStatus('Translating section '+(i+1)+' / '+chunks.length+'…');
@@ -95,9 +95,10 @@ $('translateBtn').onclick=async()=>{
    if(data.responseStatus && data.responseStatus!==200)throw Error(data.responseDetails||'The translation service could not translate this section.');
    const value=data.responseData?.translatedText;
    if(!value)throw Error('No translation was returned for section '+(i+1)+'.');
+   if(/QUERY LENGTH LIMIT EXCEEDED|MAX ALLOWED QUERY/i.test(value))throw Error('The translation service rejected a text section. Please try again with a shorter selection.');
    translated.push(value);
   }
-  translatedText=translated.join('');
+  translatedText=translated.join(' ');
   showTextReview(translatedText);
   const box=$('reviewBox');
   box.querySelector('div').textContent='Translated text — edit before typesetting';
