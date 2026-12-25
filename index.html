@@ -7,7 +7,7 @@
 <title>Inkverse — Image Translation Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#111116;--side:#17171e;--panel:#1d1d26;--panel2:#252530;--line:#333340;--text:#f2f0f7;--muted:#9693a3;--accent:#c6a6ff;--accent2:#8f73d6;--green:#83d6b0;--danger:#ef9a9a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:9px 12px}button:hover{border-color:#76639b}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#17121f;border-color:var(--accent);font-weight:750}.subtle{background:transparent}.app{height:100vh;min-height:620px;display:flex;flex-direction:column}.top{height:58px;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:1px solid var(--line);background:#15151b}.brand{font-size:18px;font-weight:850;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brandmark{width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#d5baff,#8868d2);display:grid;place-items:center;color:#1b1426;font-weight:900}.topmeta{color:var(--muted);font-size:12px}.topright{margin-left:auto;display:flex;align-items:center;gap:8px}.work{display:grid;grid-template-columns:270px minmax(360px,1fr) 255px;min-height:0;flex:1}.sidebar{background:var(--side);padding:16px;border-right:1px solid var(--line);overflow:auto}.right{border-right:0;border-left:1px solid var(--line)}.section{margin-bottom:22px}.sectitle{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800;margin-bottom:12px}.field{margin:12px 0}.field label{display:block;color:#c8c4d1;font-size:12px;margin-bottom:6px}.field select,.field input,.field textarea{width:100%;background:#111117;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;outline:none}.field textarea{min-height:95px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:5px}.toggleline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0;color:#d6d2de;font-size:12px}.toggleline input{accent-color:var(--accent)}.center{min-width:0;display:flex;flex-direction:column;background:#101015}.toolbar{height:52px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar .spacer{flex:1}.canvas{position:relative;flex:1;min-height:280px;overflow:auto;display:flex;align-items:center;justify-content:center;padding:30px;background-color:#13131a;background-image:radial-gradient(#30303b 1px,transparent 1px);background-size:18px 18px}.empty{border:1px dashed #555263;border-radius:15px;padding:44px 26px;text-align:center;max-width:420px;background:#1a1a22cc}.empty .glyph{font-size:36px;color:var(--accent);margin-bottom:12px}.empty h2{font-size:17px;margin:0 0 7px}.empty p{color:var(--muted);font-size:12px;margin:0 0 17px}.preview{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 60px #0009;border-radius:3px;display:none}.canvas.hasimage{align-items:center}.statusbar{height:32px;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.statusdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px}.pageitem{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid transparent;border-radius:9px;cursor:pointer;margin:5px 0}.pageitem:hover,.pageitem.active{background:#292633;border-color:#454052}.thumb{width:38px;height:48px;background:#30303a;border-radius:4px;object-fit:cover}.pagename{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pagesub{font-size:10px;color:var(--muted)}.bottom{border-top:1px solid var(--line);background:#17171e;padding:12px 16px;display:flex;align-items:center;gap:9px}.bottom .spacer{flex:1}.pill{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 8px}.mini{padding:6px 9px;font-size:12px}.notice{border:1px solid #51466a;background:#282235;border-radius:9px;padding:10px;font-size:11px;color:#cfc5e2}.hidden{display:none!important}.progress{height:3px;background:#302b3c;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:9px 12px}button:hover{border-color:#76639b}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#17121f;border-color:var(--accent);font-weight:750}.subtle{background:transparent}.app{height:100vh;min-height:620px;display:flex;flex-direction:column}.top{height:58px;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:1px solid var(--line);background:#15151b}.brand{font-size:18px;font-weight:850;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brandmark{width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#d5baff,#8868d2);display:grid;place-items:center;color:#1b1426;font-weight:900}.topmeta{color:var(--muted);font-size:12px}.topright{margin-left:auto;display:flex;align-items:center;gap:8px}.work{display:grid;grid-template-columns:270px minmax(360px,1fr) 255px;min-height:0;flex:1}.sidebar{background:var(--side);padding:16px;border-right:1px solid var(--line);overflow:auto}.right{border-right:0;border-left:1px solid var(--line)}.section{margin-bottom:22px}.sectitle{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800;margin-bottom:12px}.field{margin:12px 0}.field label{display:block;color:#c8c4d1;font-size:12px;margin-bottom:6px}.field select,.field input,.field textarea{width:100%;background:#111117;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;outline:none}.field textarea{min-height:95px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:5px}.toggleline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0;color:#d6d2de;font-size:12px}.toggleline input{accent-color:var(--accent)}.center{min-width:0;display:flex;flex-direction:column;background:#101015}.toolbar{height:52px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar .spacer{flex:1}.canvas{position:relative;flex:1;min-height:280px;overflow:auto;display:flex;align-items:center;justify-content:center;padding:30px;background-color:#13131a;background-image:radial-gradient(#30303b 1px,transparent 1px);background-size:18px 18px}.empty{border:1px dashed #555263;border-radius:15px;padding:44px 26px;text-align:center;max-width:420px;background:#1a1a22cc}.empty .glyph{font-size:36px;color:var(--accent);margin-bottom:12px}.empty h2{font-size:17px;margin:0 0 7px}.empty p{color:var(--muted);font-size:12px;margin:0 0 17px}.preview{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 18px 60px #0009;border-radius:3px;display:none;background:#fff}.canvas.hasimage{align-items:center}.statusbar{height:32px;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.statusdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px}.pageitem{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid transparent;border-radius:9px;cursor:pointer;margin:5px 0}.pageitem:hover,.pageitem.active{background:#292633;border-color:#454052}.thumb{width:38px;height:48px;background:#30303a;border-radius:4px;object-fit:cover}.pagename{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pagesub{font-size:10px;color:var(--muted)}.bottom{border-top:1px solid var(--line);background:#17171e;padding:12px 16px;display:flex;align-items:center;gap:9px}.bottom .spacer{flex:1}.pill{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 8px}.mini{padding:6px 9px;font-size:12px}.notice{border:1px solid #51466a;background:#282235;border-radius:9px;padding:10px;font-size:11px;color:#cfc5e2}.hidden{display:none!important}.progress{height:3px;background:#302b3c;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 @media(max-width:950px){.work{grid-template-columns:235px minmax(300px,1fr)}.right{display:none}}@media(max-width:650px){.work{grid-template-columns:1fr}.sidebar.left{display:none}.topmeta{display:none}.toolbar{height:auto;padding:10px}.bottom{flex-wrap:wrap}}
 </style>
 </head>
@@ -32,7 +32,7 @@
 <main class="center">
 <div class="toolbar"><button id="uploadBtn" class="primary">＋ Add images</button><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><button id="fitBtn" class="mini">Fit</button><button id="zoomOut" class="mini">−</button><span id="zoomLabel" class="pill">100%</span><button id="zoomIn" class="mini">＋</button><span class="spacer"></span><button id="originalBtn" class="mini">Original</button></div>
 <div class="progress"><i id="progressFill"></i></div>
-<div class="canvas" id="canvas"><div class="empty" id="emptyState"><div class="glyph">✧</div><h2>Your canvas is ready</h2><p>Upload comic, manga, or webtoon pages to begin translating.</p><button class="primary" id="emptyUpload">Choose images</button><p style="margin:14px 0 0">PNG · JPG · WEBP</p></div><img id="preview" class="preview" alt="Selected comic page"></div>
+<div class="canvas" id="canvas"><div class="empty" id="emptyState"><div class="glyph">✧</div><h2>Your canvas is ready</h2><p>Upload comic, manga, or webtoon pages to begin translating.</p><button class="primary" id="emptyUpload">Choose images</button><p style="margin:14px 0 0">PNG · JPG · WEBP</p></div><canvas id="preview" class="preview" aria-label="Comic page preview"></canvas></div>
 <div class="statusbar"><span class="statusdot"></span><span id="status">No image selected</span><span style="margin-left:auto" id="dimensions"></span></div>
 </main>
 <aside class="sidebar right"><div class="section"><div class="sectitle">Project images <span id="pageCount">(0)</span></div><div id="pageList"><div class="hint">Your uploaded pages will appear here.</div></div></div><div class="section"><div class="sectitle">Selected page</div><div class="field"><label>File name</label><div id="selectedName" class="hint">None</div></div><div class="field"><label>Image size</label><div id="selectedSize" class="hint">—</div></div><button id="removePage" class="mini subtle" disabled>Remove page</button></div><div class="section"><div class="sectitle">Workflow</div><div class="notice">1. Add pages<br>2. Detect text<br>3. Translate dialogue<br>4. Review and typeset<br>5. Export translated page</div></div></aside>
@@ -41,7 +41,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);let pages=[],active=-1,zoom=1,ocrText='',translatedText='';
+const $=id=>document.getElementById(id);let pages=[],active=-1,zoom=1,ocrText='',translatedText='',ocrLines=[],renderedPageUrl=null;
 const fileInput=$('fileInput');
 function setStatus(s){$('status').textContent=s}
 function activePage(){return pages[active]||null}
@@ -52,68 +52,53 @@ function renderPages(){
  pages.forEach((p,i)=>{const el=document.createElement('div');el.className='pageitem'+(i===active?' active':'');const im=document.createElement('img');im.className='thumb';im.src=p.url;const box=document.createElement('div');box.style.minWidth='0';const n=document.createElement('div');n.className='pagename';n.textContent=p.file.name;const s=document.createElement('div');s.className='pagesub';s.textContent='Page '+(i+1);box.append(n,s);el.append(im,box);el.onclick=()=>selectPage(i);$('pageList').append(el)});
  $('pageIndicator').textContent=pages.length?(active+1)+' / '+pages.length+' pages':'No pages';
 }
-function selectPage(i){active=i;const p=activePage();$('emptyState').classList.toggle('hidden',!!p);$('preview').style.display=p?'block':'none';if(p){$('preview').src=p.url;$('preview').style.transform='scale('+zoom+')';$('selectedName').textContent=p.file.name;$('selectedSize').textContent=p.width+' × '+p.height+' px';$('dimensions').textContent=p.width+' × '+p.height;$('removePage').disabled=false;$('detectBtn').disabled=false;$('downloadBtn').disabled=false;$('cleanBtn').disabled=false;setStatus('Ready · '+p.file.name)}else{$('selectedName').textContent='None';$('selectedSize').textContent='—';$('dimensions').textContent='';$('removePage').disabled=true;$('detectBtn').disabled=true;$('downloadBtn').disabled=true;$('cleanBtn').disabled=true;setStatus('No image selected')}ocrText='';translatedText='';$('translateBtn').disabled=true;renderPages()}
+function drawPage(){
+ const p=activePage();if(!p)return;
+ const canvas=$('preview'),ctx=canvas.getContext('2d'),img=new Image();
+ img.onload=()=>{canvas.width=p.width;canvas.height=p.height;ctx.drawImage(img,0,0,p.width,p.height);
+  if(p.translations?.length){p.translations.forEach(item=>{const b=item.bbox;if(!b)return;const pad=Math.max(5,(b.y1-b.y0)*.22);const x=Math.max(0,b.x0-pad),y=Math.max(0,b.y0-pad),w=Math.min(p.width-x,(b.x1-b.x0)+pad*2),h=Math.min(p.height-y,(b.y1-b.y0)+pad*2);
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(9,h/3));ctx.fill();
+   const fs=Math.max(12,Math.min(Number($('fontSize').value)||16,h*.82));ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+fs+'px '+$('fontFamily').value;
+   let words=(item.text||'').split(/\\s+/),lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>w-8&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);
+   const lineH=fs*1.05;while(lines.length*lineH>h-2&&lines.length>1){lines.pop();lines[lines.length-1]+='…'}
+   lines.forEach((t,j)=>ctx.fillText(t,x+w/2,y+h/2-(lines.length-1)*lineH/2+j*lineH,w-8));
+  })}canvas.style.transform='scale('+zoom+')';};
+ img.src=p.url;
+}
+function selectPage(i){active=i;const p=activePage();$('emptyState').classList.toggle('hidden',!!p);$('preview').style.display=p?'block':'none';if(p){$('selectedName').textContent=p.file.name;$('selectedSize').textContent=p.width+' × '+p.height+' px';$('dimensions').textContent=p.width+' × '+p.height;$('removePage').disabled=false;$('detectBtn').disabled=false;$('downloadBtn').disabled=false;$('cleanBtn').disabled=false;drawPage();setStatus('Ready · '+p.file.name)}else{$('selectedName').textContent='None';$('selectedSize').textContent='—';$('dimensions').textContent='';$('removePage').disabled=true;$('detectBtn').disabled=true;$('downloadBtn').disabled=true;$('cleanBtn').disabled=true;setStatus('No image selected')}ocrText='';translatedText='';ocrLines=[];$('translateBtn').disabled=true;renderPages()}
 function addFiles(list){const files=[...list].filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type));files.forEach(file=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{pages.push({file,url,width:img.naturalWidth,height:img.naturalHeight});if(active<0)selectPage(0);else renderPages()};img.src=url});}
 $('uploadBtn').onclick=$('emptyUpload').onclick=()=>fileInput.click();fileInput.onchange=e=>addFiles(e.target.files);
 $('removePage').onclick=()=>{if(active<0)return;URL.revokeObjectURL(pages[active].url);pages.splice(active,1);active=pages.length?Math.min(active,pages.length-1):-1;selectPage(active)};
 $('newProject').onclick=()=>{pages.forEach(p=>URL.revokeObjectURL(p.url));pages=[];active=-1;fileInput.value='';selectPage(-1)};
 $('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.1);updateZoom()};$('zoomOut').onclick=()=>{zoom=Math.max(.3,zoom-.1);updateZoom()};$('fitBtn').onclick=()=>{zoom=1;updateZoom()};function updateZoom(){$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('preview').style.transform='scale('+zoom+')'}
 $('originalBtn').onclick=()=>{const p=activePage();if(p){$('preview').src=p.url;setStatus('Showing original image')}};
-$('detectBtn').onclick=async()=>{const p=activePage();if(!p)return;setBusy(true);setStatus('Loading OCR engine…');try{const lang=$('sourceLang').value;const result=await Tesseract.recognize(p.file,lang,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round(m.progress*100);$('progressFill').style.width=pct+'%';setStatus('Detecting text · '+pct+'%')}}});ocrText=result.data.text.trim();translatedText='';$('translateBtn').disabled=!ocrText;setStatus(ocrText?'Text detected. Ready to translate.':'No text found. Try a clearer image.');if(ocrText)showTextReview(ocrText)}catch(e){setStatus('OCR failed. Check your connection and try again.')}finally{setBusy(false);$('translateBtn').disabled=!ocrText}};
+$('detectBtn').onclick=async()=>{const p=activePage();if(!p)return;setBusy(true);setStatus('Loading OCR engine…');try{const lang=$('sourceLang').value;const result=await Tesseract.recognize(p.file,lang,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round(m.progress*100);$('progressFill').style.width=pct+'%';setStatus('Detecting text · '+pct+'%')}}});ocrLines=(result.data.lines||[]).filter(l=>l.text?.trim()&&l.bbox&&l.bbox.x1>l.bbox.x0&&l.bbox.y1>l.bbox.y0);ocrText=ocrLines.map(l=>l.text.trim()).join('\\n');p.translations=[];drawPage();$('translateBtn').disabled=!ocrLines.length;setStatus(ocrLines.length?'Detected '+ocrLines.length+' text lines. Press Translate to replace text on the page.':'No text found. Try a clearer image.')}catch(e){setStatus('OCR failed. Check your connection and try again.')}finally{setBusy(false);$('translateBtn').disabled=!ocrLines.length}};
 function showTextReview(text){let old=$('reviewBox');if(old)old.remove();const box=document.createElement('section');box.id='reviewBox';box.style.cssText='position:absolute;left:18px;right:18px;bottom:14px;max-height:38%;overflow:auto;background:#191821f2;border:1px solid #51466a;padding:12px;border-radius:10px;z-index:3';const heading=document.createElement('div');heading.textContent='Detected text — editable';heading.style.cssText='font-size:11px;color:#c6a6ff;margin-bottom:7px';const area=document.createElement('textarea');area.style.cssText='width:100%;min-height:85px;background:#111117;color:#f2f0f7;border:1px solid #333340;border-radius:7px;padding:8px';area.value=text;area.oninput=()=>{ocrText=area.value;$('translateBtn').disabled=!ocrText.trim()};box.append(heading,area);$('canvas').append(box)}
-function splitForTranslation(text,limit=300){
- const parts=[];let current='';
- const units=text.match(/[^.!?。！？\\n]+[.!?。！？\\n]*/g)||[text];
- for(const unit of units){
-  if(unit.length>limit){
-   if(current){parts.push(current);current=''}
-   for(let i=0;i<unit.length;i+=limit)parts.push(unit.slice(i,i+limit));
-  }else if((current+unit).length>limit){if(current)parts.push(current);current=unit}
-  else current+=unit;
- }
- if(current)parts.push(current);
- return parts.filter(x=>x.trim());
-}
 $('translateBtn').onclick=async()=>{
- if(!ocrText.trim())return;
- const target=$('targetLang').value;
+ const p=activePage();if(!p||!ocrLines.length)return;
  const sourceMap={eng:'en',jpn:'ja',fra:'fr',deu:'de',spa:'es',ita:'it'};
- const source=sourceMap[$('sourceLang').value]||'en';
- const chunks=splitForTranslation(ocrText.trim(),300);
- const translated=[];
- $('translateBtn').disabled=true;
- $('detectBtn').disabled=true;
- setStatus('Translating '+chunks.length+' short section(s)…');
+ const source=sourceMap[$('sourceLang').value]||'en',target=$('targetLang').value;
+ const results=[];$('translateBtn').disabled=true;$('detectBtn').disabled=true;
  try{
-  for(let i=0;i<chunks.length;i++){
-   setStatus('Translating section '+(i+1)+' / '+chunks.length+'…');
-   const params=new URLSearchParams({q:chunks[i],langpair:source+'|'+target});
-   const res=await fetch('https://api.mymemory.translated.net/get?'+params.toString());
-   if(!res.ok)throw Error('Translation service returned HTTP '+res.status+'.');
-   const data=await res.json();
-   if(data.quotaFinished)throw Error('MyMemory free translation quota has been reached. Please try again later.');
-   if(data.responseStatus && data.responseStatus!==200)throw Error(data.responseDetails||'The translation service could not translate this section.');
-   const value=data.responseData?.translatedText;
-   if(!value)throw Error('No translation was returned for section '+(i+1)+'.');
-   if(/QUERY LENGTH LIMIT EXCEEDED|MAX ALLOWED QUERY/i.test(value))throw Error('The translation service rejected a text section. Please try again with a shorter selection.');
-   translated.push(value);
+  for(let i=0;i<ocrLines.length;i++){
+   const line=ocrLines[i],text=line.text.trim();if(!text)continue;
+   setStatus('Translating line '+(i+1)+' / '+ocrLines.length+'…');
+   const params=new URLSearchParams({q:text,langpair:source+'|'+target});
+   const response=await fetch('https://api.mymemory.translated.net/get?'+params.toString());
+   if(!response.ok)throw Error('Translation service returned HTTP '+response.status+'.');
+   const data=await response.json();
+   if(data.quotaFinished)throw Error('Free translation quota reached. Try again later.');
+   if(data.responseStatus&&data.responseStatus!==200)throw Error(data.responseDetails||'Translation failed.');
+   const translated=data.responseData?.translatedText||'';
+   if(!translated||/QUERY LENGTH LIMIT EXCEEDED|MAX ALLOWED QUERY/i.test(translated))throw Error('Translation service rejected line '+(i+1)+'.');
+   results.push({bbox:line.bbox,text:translated});
   }
-  translatedText=translated.join(' ');
-  showTextReview(translatedText);
-  const box=$('reviewBox');
-  box.querySelector('div').textContent='Translated text — edit before typesetting';
-  box.querySelector('textarea').value=translatedText;
-  box.querySelector('textarea').oninput=e=>translatedText=e.target.value;
-  setStatus('Translation complete. Review and edit the result.');
- }catch(e){
-  setStatus(e.message||'Translation failed. Please try again.');
- }finally{
-  $('translateBtn').disabled=!ocrText.trim();
-  $('detectBtn').disabled=!activePage();
- }
+  p.translations=results;drawPage();setStatus('Done! Translated text is now placed on the comic page.');
+ }catch(e){setStatus(e.message||'Translation failed.')}
+ finally{$('translateBtn').disabled=!ocrLines.length;$('detectBtn').disabled=!activePage()}
 };
-$('cleanBtn').onclick=()=>setStatus('Automatic text removal is planned for the next build. Your original image is unchanged.');
-$('downloadBtn').onclick=()=>{const p=activePage();if(!p)return;const a=document.createElement('a');a.href=p.url;a.download='inkverse-'+p.file.name;a.click();setStatus('Original image exported. Translation typesetting is coming next.')};
+$('cleanBtn').onclick=()=>{const p=activePage();if(p){p.translations=[];drawPage();setStatus('Translation overlay removed. Original page restored.')}};
+$('downloadBtn').onclick=()=>{const p=activePage();if(!p)return;const a=document.createElement('a');a.href=$('preview').toDataURL('image/png');a.download='inkverse-translated-'+p.file.name.replace(/\\.[^.]+$/,'')+'.png';a.click();setStatus('Translated page exported as PNG.')};
 </script>
 </body>
 </html>
